@@ -1,3 +1,4 @@
+import { useState } from "react";
 import projectsBg from '../projects_bg.jpg';
 
 function ProjectCard({ title, description, tech, github, live }) {
@@ -29,7 +30,10 @@ function ProjectCard({ title, description, tech, github, live }) {
 }
 
 export default function Projects() {
-  const projects = [
+  const [search, setSearch] = useState("");
+  const [activeTag, setActiveTag] = useState("All");
+
+  const allProjects = [
     {
       title: "SkyHop Adventure",
       description: "A 2D platformer game built in Unity where players hop across platforms in the sky. Features multiple levels and smooth controls.",
@@ -74,6 +78,16 @@ export default function Projects() {
     },
   ];
 
+  const tags = ["All", "Unity", "C#", "2D Game Dev", "Java", "OOP"];
+
+  const filtered = allProjects.filter((p) => {
+    const matchesTag = activeTag === "All" || p.tech.includes(activeTag);
+    const matchesSearch =
+      p.title.toLowerCase().includes(search.toLowerCase()) ||
+      p.tech.some((t) => t.toLowerCase().includes(search.toLowerCase()));
+    return matchesTag && matchesSearch;
+  });
+
   return (
     <section
       id="projects"
@@ -93,10 +107,37 @@ export default function Projects() {
       }}></div>
       <div className="container" style={{ position: "relative", zIndex: 1 }}>
         <h2 className="section-title">Projects</h2>
-        <div className="projects-grid">
-          {projects.map((p) => (
-            <ProjectCard key={p.title} {...p} />
+
+        <div className="projects-search">
+          <input
+            type="text"
+            placeholder="Search projects..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="search-input"
+          />
+        </div>
+
+        <div className="tag-filters">
+          {tags.map((tag) => (
+            <button
+              key={tag}
+              className={`tag-btn ${activeTag === tag ? "active" : ""}`}
+              onClick={() => setActiveTag(tag)}
+            >
+              {tag}
+            </button>
           ))}
+        </div>
+
+        <div className="projects-grid">
+          {filtered.length > 0 ? (
+            filtered.map((p) => (
+              <ProjectCard key={p.title} {...p} />
+            ))
+          ) : (
+            <p style={{ color: "#a89cff", gridColumn: "1/-1" }}>No projects found.</p>
+          )}
         </div>
       </div>
     </section>

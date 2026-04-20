@@ -1,4 +1,4 @@
-import circuitBg from '../download.jpg';
+import downloadBg from '../download.jpg';
 
 function SkillBadge({ name }) {
   return <span className="skill-badge">{name}</span>;
@@ -38,7 +38,7 @@ export default function Skills() {
       id="skills"
       className="section skills"
       style={{
-        backgroundImage: `url(${circuitBg})`,
+        backgroundImage: `url(${downloadBg})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
