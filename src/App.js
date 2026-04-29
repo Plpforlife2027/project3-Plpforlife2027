@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/navbar";
 import Hero from "./components/hero";
@@ -9,17 +10,19 @@ import Footer from "./components/footer";
 import "./styles.css";
 
 export default function App() {
+  const [searchTerm, setSearchTerm] = useState("");
+
   return (
     <Router>
       <div className="app">
-        <Navbar />
+        <Navbar onSearch={setSearchTerm} />
         <Routes>
           <Route path="/" element={
             <>
               <Hero />
-              <About />
-              <Skills />
-              <Projects />
+              <About searchTerm={searchTerm} />
+              <Skills searchTerm={searchTerm} />
+              <Projects searchTerm={searchTerm} />
               <Contact />
             </>
           } />

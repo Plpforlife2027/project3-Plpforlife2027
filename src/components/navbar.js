@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 
-export default function Navbar() {
+export default function Navbar({ onSearch }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -11,6 +12,12 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleSearch = (e) => {
+    const value = e.target.value;
+    setSearchTerm(value);
+    onSearch(value);
+  };
 
   const scrollTo = (id) => {
     setOpen(false);
@@ -21,6 +28,15 @@ export default function Navbar() {
   return (
     <nav className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
       <div className="nav-logo">Benny Lizardo</div>
+      <div className="nav-search">
+        <input
+          type="text"
+          placeholder="Search..."
+          value={searchTerm}
+          onChange={handleSearch}
+          className="nav-search-input"
+        />
+      </div>
       <button
         className={`nav-toggle ${open ? "open" : ""}`}
         onClick={() => setOpen(!open)}

@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import downloadBg from '../download.jpg';
 
 function SkillBadge({ name }) {
@@ -17,7 +18,9 @@ function SkillCategory({ title, skills }) {
   );
 }
 
-export default function Skills() {
+export default function Skills({ searchTerm }) {
+  const [highlighted, setHighlighted] = useState(false);
+
   const skillGroups = [
     {
       title: "Languages",
@@ -33,10 +36,20 @@ export default function Skills() {
     },
   ];
 
+  useEffect(() => {
+    const allSkills = skillGroups.flatMap((g) => g.skills.map((s) => s.toLowerCase()));
+    if (searchTerm && allSkills.some((s) => s.includes(searchTerm.toLowerCase()))) {
+      setHighlighted(true);
+      document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      setHighlighted(false);
+    }
+  }, [searchTerm]);
+
   return (
     <section
       id="skills"
-      className="section skills"
+      className={`section skills ${highlighted ? "section-highlighted" : ""}`}
       style={{
         backgroundImage: `url(${downloadBg})`,
         backgroundSize: "cover",
