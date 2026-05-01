@@ -11,11 +11,17 @@ export default function Hero() {
       <div className="hero-overlay"></div>
       <div className="hero-content">
         <p className="hero-greeting">Hi, I'm</p>
+
         <h1 className="hero-name">Benny Lizardo</h1>
-        <p className="hero-title">Computer Science Student at Pace University</p>
+
+        <p className="hero-title">Game Development Student at Pace University</p>
+        
         <p className="hero-sub">Game Developer · Web Developer · Problem Solver</p>
+
         <div className="hero-buttons">
+
           <button onClick={() => scrollTo("projects")} className="btn btn-primary">
+            
             View My Work
           </button>
           <button onClick={() => scrollTo("contact")} className="btn btn-outline">
