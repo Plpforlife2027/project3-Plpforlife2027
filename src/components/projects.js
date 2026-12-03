@@ -69,7 +69,7 @@ export default function Projects() {
       title: "Java Vending Machine",
       description: "An inventory management system built in Java simulating a vending machine with stock tracking and purchases.",
       tech: ["Java", "OOP", "GitHub"],
-      github: "https://github.com/prodcautious/javatermproject",
+      github: "",
       live: "",
     },
   ];
