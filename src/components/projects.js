@@ -1,8 +1,9 @@
 import projectsBg from '../projects_bg.jpg';
 
-function ProjectCard({ title, description, tech, github, live }) {
+function ProjectCard({ title, description, tech, github, live, image }) {
   return (
     <div className="project-card">
+      {image && <img src={image} alt={title + " screenshot"} style={{width: "100%", height: "auto", display: "block"}} />}
       <div className="project-body">
         <h3 className="project-title">{title}</h3>
         <p className="project-description">{description}</p>
@@ -20,7 +21,7 @@ function ProjectCard({ title, description, tech, github, live }) {
         )}
         {live && (
           <a href={live} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm">
-            Play Game
+            {tech.includes("Unity") ? "Play Game" : "View on itch.io"}
           </a>
         )}
       </div>
@@ -31,47 +32,83 @@ function ProjectCard({ title, description, tech, github, live }) {
 export default function Projects() {
   const projects = [
     {
-      title: "SkyHop Adventure",
-      description: "A 2D platformer game built in Unity where players hop across platforms in the sky. Features multiple levels and smooth controls.",
-      tech: ["Unity", "C#", "2D Game Dev"],
-      github: "",
-      live: "https://bennyliza20.itch.io/skyhop-adventure",
+      "title": "SkyHop Adventure",
+      "description": "A 2D platformer game built in Unity where players hop across platforms in the sky. Features multiple levels and smooth controls.",
+      "tech": [
+        "Unity",
+        "C#",
+        "2D Game Dev"
+      ],
+      "github": "",
+      "live": "https://bennyliza20.itch.io/skyhop-adventure",
+      "image": "",
+      "category": "Programming"
     },
     {
-      title: "Mash 'N Dash",
-      description: "A fast-paced 2D action game built in Unity. Mash your way through enemies and dash to survive as long as possible.",
-      tech: ["Unity", "C#", "2D Game Dev"],
-      github: "",
-      live: "https://bennyliza20.itch.io/mash-n-dash",
+      "title": "Mash 'N Dash",
+      "description": "A fast-paced 2D action game built in Unity. Mash your way through enemies and dash to survive as long as possible.",
+      "tech": [
+        "Unity",
+        "C#",
+        "2D Game Dev"
+      ],
+      "github": "",
+      "live": "https://bennyliza20.itch.io/mash-n-dash",
+      "image": "",
+      "category": "Programming"
     },
     {
-      title: "Discrete Dreams",
-      description: "A 2D Unity game exploring creative environments and mechanics built with custom assets and unique design.",
-      tech: ["Unity", "C#", "2D Game Dev"],
-      github: "",
-      live: "https://bennyliza20.itch.io/discretedreamsdraft",
+      "title": "Discrete Dreams",
+      "description": "A 2D Unity game exploring creative environments and mechanics built with custom assets and unique design.",
+      "tech": [
+        "Unity",
+        "C#",
+        "2D Game Dev"
+      ],
+      "github": "",
+      "live": "https://bennyliza20.itch.io/discretedreamsdraft",
+      "image": "",
+      "category": "Programming"
     },
     {
-      title: "Sprout Escape",
-      description: "A 2D Unity game where you help a sprout escape through challenging levels full of obstacles and puzzles.",
-      tech: ["Unity", "C#", "2D Game Dev"],
-      github: "",
-      live: "https://bennyliza20.itch.io/finalsproutescape",
+      "title": "Sprout's Forest Escape",
+      "description": "A Unity 2D platformer where players collect three keys to escape a mysterious forest before a corruption timer runs out. Features enemy AI, multiple levels, and a JSON-based save system.",
+      "tech": [
+        "Unity",
+        "C#",
+        "2D Game Dev"
+      ],
+      "github": "",
+      "live": "https://bennyliza20.itch.io/finalsproutescape",
+      "image": "",
+      "category": "Unity"
     },
     {
-      title: "Space Zone",
-      description: "A 2D space shooter game built in Unity. Battle enemy ships and survive the dangerous depths of space.",
-      tech: ["Unity", "C#", "2D Game Dev"],
-      github: "",
-      live: "https://bennyliza20.itch.io/spacezone",
+      "title": "Space Zone",
+      "description": "A 2D space shooter game built in Unity. Battle enemy ships and survive the dangerous depths of space.",
+      "tech": [
+        "Unity",
+        "C#",
+        "2D Game Dev"
+      ],
+      "github": "",
+      "live": "https://bennyliza20.itch.io/spacezone",
+      "image": "",
+      "category": "Programming"
     },
     {
-      title: "Java Vending Machine",
-      description: "An inventory management system built in Java simulating a vending machine with stock tracking and purchases.",
-      tech: ["Java", "OOP", "GitHub"],
-      github: "",
-      live: "",
-    },
+      "title": "Java Vending Machine",
+      "description": "An inventory management system built in Java simulating a vending machine with stock tracking and purchases.",
+      "tech": [
+        "Java",
+        "OOP",
+        "GitHub"
+      ],
+      "github": "",
+      "live": "",
+      "image": "",
+      "category": "Programming"
+    }
   ];
 
   return (
