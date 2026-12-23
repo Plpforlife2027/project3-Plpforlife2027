@@ -1,11 +1,14 @@
 {
   "files": {
-    "main.css": "/project3-Plpforlife2027/static/css/main.6a05740c.css",
-    "main.js": "/project3-Plpforlife2027/static/js/main.0e7f98bc.js",
+    "main.css": "/project3-Plpforlife2027/static/css/main.28a3c4ac.css",
+    "main.js": "/project3-Plpforlife2027/static/js/main.b895f2cf.js",
+    "static/media/chess.jpg": "/project3-Plpforlife2027/static/media/chess.2436dce0e850c5361594.jpg",
+    "static/media/subway.jpg": "/project3-Plpforlife2027/static/media/subway.bce986920d2884863279.jpg",
+    "static/media/zombies.jpg": "/project3-Plpforlife2027/static/media/zombies.0b18ae2c57c999c1ca87.jpg",
     "index.html": "/project3-Plpforlife2027/index.html"
   },
   "entrypoints": [
-    "static/css/main.6a05740c.css",
-    "static/js/main.0e7f98bc.js"
+    "static/css/main.28a3c4ac.css",
+    "static/js/main.b895f2cf.js"
   ]
 }
