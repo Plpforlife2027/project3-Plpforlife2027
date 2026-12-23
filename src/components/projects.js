@@ -2,10 +2,13 @@ import { useRef, useState } from "react";
 import useAnimation from "../useAnimation";
 import { scenes, WIDTH, HEIGHT } from "../scenes";
 import chessImage from "../images/chess.jpg";
+import courtImage from "../images/court.jpg";
+import courtClip from "../images/pump-fake.webp";
 import subwayImage from "../images/subway.jpg";
 import zombieImage from "../images/zombies.jpg";
 
 // Set image to show a real screenshot in place of the animated scene.
+// Add a clip to play it there instead; people who prefer less motion still get the image.
 const FEATURED = [
   {
     title: "Arena Netcode",
@@ -33,6 +36,17 @@ const FEATURED = [
     live: "",
     image: subwayImage,
     showWhole: true, // a chart, so never crop it
+    scene: "",
+  },
+  {
+    title: "Full Court Countdown",
+    description: "VR basketball against a skeleton that jumps at your shots. Throw the ball with your own hand, dunk up close, or pump fake: the skeleton jumps early, and you get an open shot.",
+    tech: ["Unity 6", "C#", "XR Interaction Toolkit"],
+    github: "https://github.com/Plpforlife2027/full-court-countdown",
+    live: "",
+    image: courtImage,
+    clip: courtClip,
+    showWhole: true, // the labels sit in the corner
     scene: "",
   },
   {
@@ -210,7 +224,12 @@ export default function Projects() {
           <div className="project-stage" ref={stage} role="tabpanel" id="project-panel" aria-labelledby={`project-tab-${selected}`}>
             <div className="project-screen">
               {project.image
-                ? <img src={project.image} alt={`${project.title} screenshot`} className={project.showWhole ? "show-whole" : undefined} />
+                ? (
+                  <picture key={project.title}>
+                    {project.clip && <source srcSet={project.clip} media="(prefers-reduced-motion: no-preference)" />}
+                    <img src={project.image} alt={`${project.title} ${project.clip ? "gameplay" : "screenshot"}`} className={project.showWhole ? "show-whole" : undefined} />
+                  </picture>
+                )
                 : <Scene key={project.scene} name={project.scene} />}
             </div>
             <div className="project-info">
