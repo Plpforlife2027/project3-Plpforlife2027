@@ -1,8 +1,9 @@
 const DETAILS = [
   ["School", "Pace University"],
-  ["Major", "Game Development"],
+  ["Major", "BS in Game Development"],
+  ["Graduating", "December 2027"],
   ["Email", "benny.lgonzalez20@gmail.com"],
-  ["Available", "For internships & projects"],
+  ["Looking for", "Software engineering and game development internships"],
 ];
 
 export default function About() {
@@ -12,14 +13,14 @@ export default function About() {
         <h2 className="section-title">About Me</h2>
         <div className="about-text">
           <p className="about-lead">
-            I'm a Game Development student at Pace University passionate about building clean,
-            user-friendly web applications. I enjoy solving complex problems
-            and turning ideas into real, working software.
+            I'm a Game Development student at Pace University in New York City. I like the
+            parts of games you don't see: the networking that makes a match feel instant,
+            and the AI that decides the next move.
           </p>
           <p>
-            When I'm not coding, you can find me exploring new technologies,
-            working on personal projects, or collaborating with others to
-            create meaningful digital experiences.
+            Lately I've built an online multiplayer game in C#, a chess AI in C++, and a
+            model in Python that predicts how busy the subway will be. I measure how well
+            each one works, and I write down what I found, including what didn't work.
           </p>
         </div>
         <dl className="about-details">

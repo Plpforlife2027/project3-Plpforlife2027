@@ -3,9 +3,9 @@ import useAnimation from "../useAnimation";
 
 // radius: ring size as a share of the orbit map's width
 const GROUPS = [
-  { title: "Languages", skills: ["JavaScript", "Python", "Java", "HTML", "CSS"], radius: 0.43, speed: 0.1 },
-  { title: "Frameworks & Libraries", skills: ["React", "Node.js", "Express"], radius: 0.17, speed: 0.2 },
-  { title: "Tools & Platforms", skills: ["Git", "GitHub", "VS Code", "Unity", "C#"], radius: 0.3, speed: 0.14 },
+  { title: "Languages", skills: ["C#", "C++", "Python", "JavaScript", "TypeScript", "SQL", "Java", "HTML", "CSS"], radius: 0.43, speed: 0.1 },
+  { title: "Frameworks & Data", skills: [".NET", "React", "Node.js", "Express", "PostgreSQL", "pandas", "scikit-learn"], radius: 0.3, speed: 0.14 },
+  { title: "Tools & Platforms", skills: ["Unity", "Git", "Docker", "CMake"], radius: 0.17, speed: 0.2 },
 ];
 
 function OrbitMap({ active }) {

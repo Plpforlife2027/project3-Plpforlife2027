@@ -255,4 +255,116 @@ function vending(c, t) {
   box(c, "#0d1a2b", 202, 84, 4, 14);
 }
 
-export const scenes = { skyhop, mash, dreams, sprout, space, vending };
+// A top-down shooting match: the blue player leads the target, and shots land.
+function arena(c, t) {
+  bands(c, ["#0b1020", "#0d1326", "#0f162c", "#111932"]);
+  for (let x = 20; x < WIDTH; x += 20) box(c, "#18213f", x, 20, 1, 140);
+  for (let y = 38; y < 160; y += 20) box(c, "#18213f", 14, y, 292, 1);
+  box(c, "#6f86c9", 12, 18, 296, 2);
+  box(c, "#6f86c9", 12, 160, 296, 2);
+  box(c, "#6f86c9", 12, 18, 2, 144);
+  box(c, "#6f86c9", 306, 18, 2, 144);
+
+  const blue = (s) => [82 + Math.sin(s * 0.9) * 38, 92 + Math.sin(s * 1.4) * 44];
+  const red = (s) => [236 + Math.sin(s * 0.7) * 34, 88 + Math.cos(s * 1.2) * 48];
+  const green = (s) => [170 + Math.sin(s * 0.5) * 52, 52 + Math.sin(s * 0.8) * 10];
+  const gold = (s) => [168 + Math.cos(s * 0.6) * 56, 136 + Math.sin(s * 1.1) * 10];
+
+  // Each shot aims at where its target will be when it arrives.
+  const shots = (from, to, color, every, flight, offset) => {
+    const n = Math.floor((t + offset) / every);
+    const start = n * every - offset;
+    const f = (t - start) / flight;
+    const [ax, ay] = from(start);
+    const [bx, by] = to(start + flight);
+    if (f < 1) {
+      for (let i = 0; i < 4; i++) {
+        const g = f - i * 0.04;
+        c.globalAlpha = 1 - i * 0.22;
+        if (g > 0) box(c, color, lerp(ax, bx, g) - 2, lerp(ay, by, g) - 2, 4, 4);
+      }
+      c.globalAlpha = 1;
+      return false;
+    }
+    const d = (t - start - flight) * 60;
+    if (d < 14) {
+      for (let i = 0; i < 8; i++) {
+        const a = i * 0.785;
+        box(c, "#ffe9a8", bx + Math.cos(a) * d - 1, by + Math.sin(a) * d - 1, 3, 3);
+      }
+    }
+    return d < 6;
+  };
+  const redHit = shots(blue, red, "#9fdcff", 0.9, 0.5, 0);
+  const blueHit = shots(red, blue, "#ffb0b0", 1.7, 0.6, 0.5);
+  shots(green, gold, "#b7f7a0", 1.3, 0.55, 0.2);
+
+  const player = (at, color, hit, health) => {
+    const [x, y] = at(t);
+    for (let i = 3; i > 0; i--) {
+      const [px, py] = at(t - i * 0.07);
+      c.globalAlpha = 0.28 - i * 0.07;
+      disc(c, color, px, py, 8);
+    }
+    c.globalAlpha = 1;
+    disc(c, hit ? "#ffffff" : color, x, y, 8);
+    box(c, "#2b3560", x - 10, y - 16, 20, 3);
+    box(c, "#63e07a", x - 10, y - 16, 20 * health, 3);
+  };
+  player(green, "#63c74d", false, 0.8);
+  player(gold, "#ffc93d", false, 0.55);
+  player(red, "#ff5d6c", redHit, 1 - (Math.floor(t / 0.9) % 4) * 0.25);
+  player(blue, "#4db2ff", blueHit, 0.75);
+}
+
+// A phone held up in a room, with the hoop and shot meter on its screen.
+function basketball(c, t) {
+  bands(c, ["#d9c3a5", "#d3bb9b", "#ccb391"]);
+  box(c, "#8a6246", 0, 128, WIDTH, 52);
+  for (let i = 0; i < 9; i++) box(c, "#7a543b", 0, 128 + i * i * 0.9, WIDTH, 1);
+  box(c, "#f7f1e4", 18, 26, 46, 52);
+  box(c, "#8fc7ec", 21, 29, 40, 46);
+  box(c, "#f7f1e4", 40, 29, 2, 46);
+  box(c, "#4d6f52", 268, 92, 26, 26);
+  box(c, "#5f8a63", 274, 70, 14, 26);
+  box(c, "#b5573a", 270, 116, 22, 16);
+
+  box(c, "#14151c", 82, 6, 156, 168);
+  box(c, "#e6d2b4", 88, 12, 144, 156);
+  box(c, "#a0745a", 88, 122, 144, 46);
+  box(c, "#59616e", 158, 62, 4, 66);
+  box(c, "#ffffff", 132, 26, 56, 36);
+  box(c, "#d8483a", 150, 40, 20, 2);
+  box(c, "#d8483a", 150, 40, 2, 14);
+  box(c, "#d8483a", 168, 40, 2, 14);
+
+  // The marker sweeps, stops in the green, and the ball goes up.
+  const f = wrap(t, 3) / 3;
+  const aim = Math.min(1, f / 0.4);
+  const fly = Math.min(1, Math.max(0, f - 0.4) / 0.4);
+  const fall = Math.max(0, f - 0.8) / 0.2;
+  const x = 160 + Math.sin(fly * Math.PI) * 5;
+  const y = 138 - fly * 78 - Math.sin(fly * Math.PI) * 44 + fall * fall * 60;
+  const r = Math.round(lerp(17, 7, fly));
+  const ball = () => {
+    disc(c, "#e8822e", x, y, r);
+    box(c, "#7d3d12", x - r + 1, y - 1, r * 2 - 2, 1);
+    box(c, "#7d3d12", x - 1, y - r + 1, 1, r * 2 - 2);
+  };
+  const falling = fly > 0.75;
+  if (falling) ball();
+  box(c, "#ff6a2b", 148, 60, 24, 3);
+  for (let i = 0; i < 5; i++) box(c, "#fdfdfd", 149 + i * 5 + (i - 2) * -0.4, 63, 1, 13);
+  for (let i = 0; i < 3; i++) box(c, "#fdfdfd", 150, 65 + i * 4, 20, 1);
+  if (!falling) ball();
+
+  box(c, "#14151c", 108, 156, 104, 8);
+  box(c, "#4ccf4a", 164, 157, 16, 6);
+  box(c, "#ffffff", 109 + (1 - Math.abs(1 - aim * 1.38)) * 100, 155, 3, 10);
+  if (f > 0.8) for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2;
+    box(c, i % 2 ? "#ffd23f" : "#5cf2ff", 160 + Math.cos(a) * (14 + fall * 34), 58 + Math.sin(a) * (10 + fall * 26), 3, 3);
+  }
+}
+
+export const scenes = { arena, basketball, skyhop, mash, dreams, sprout, space, vending };

@@ -1,9 +1,61 @@
 import { useRef, useState } from "react";
 import useAnimation from "../useAnimation";
 import { scenes, WIDTH, HEIGHT } from "../scenes";
+import chessImage from "../images/chess.jpg";
+import subwayImage from "../images/subway.jpg";
+import zombieImage from "../images/zombies.jpg";
 
 // Set image to show a real screenshot in place of the animated scene.
-const PROJECTS = [
+const FEATURED = [
+  {
+    title: "Arena Netcode",
+    description: "An online multiplayer arena, from the networking up to accounts, matchmaking and a stats site. At 100 ms ping with 5% packet loss, your moves still show in 6–43 ms instead of 245–279 ms.",
+    tech: ["C#", ".NET", "Unity", "PostgreSQL", "React"],
+    github: "https://github.com/Plpforlife2027/arena-netcode",
+    live: "",
+    image: "",
+    scene: "arena",
+  },
+  {
+    title: "Chess Engine",
+    description: "A chess AI written from scratch, with a 3D board in Unity to play against it. It's rated about 2040 on the CCRL Blitz computer scale, measured over 300 games.",
+    tech: ["C++20", "CMake", "Unity"],
+    github: "https://github.com/Plpforlife2027/chess-engine",
+    live: "",
+    image: chessImage,
+    scene: "",
+  },
+  {
+    title: "Subway Predictor",
+    description: "Machine learning that predicts how busy all 424 New York subway stations will be, hour by hour, one week ahead. On holidays it halves the error of the best simple guess.",
+    tech: ["Python", "pandas", "scikit-learn"],
+    github: "https://github.com/Plpforlife2027/subway-predictor",
+    live: "",
+    image: subwayImage,
+    showWhole: true, // a chart, so never crop it
+    scene: "",
+  },
+  {
+    title: "VR Zombie Shooter",
+    description: "Grab a rifle, aim with your hands, and stop nine zombies before they reach you. They find their way around obstacles, and code moves their bones to walk, attack, stumble and fall.",
+    tech: ["Unity 6", "C#", "XR Interaction Toolkit"],
+    github: "https://github.com/Plpforlife2027/CS357-Project2-VR-Zombie-Shooter",
+    live: "",
+    image: zombieImage,
+    scene: "",
+  },
+  {
+    title: "AR Basketball",
+    description: "Shoot hoops through your phone's camera. Time the meter and release in the green, and the ball flies a real ballistic arc to the hoop.",
+    tech: ["Unity", "C#", "AR Foundation"],
+    github: "https://github.com/Plpforlife2027/Basketball-AR-GAME-",
+    live: "",
+    image: "",
+    scene: "basketball",
+  },
+];
+
+const MORE = [
   {
     title: "SkyHop Adventure",
     description: "A 2D platformer game built in Unity where players hop across platforms in the sky. Features multiple levels and smooth controls.",
@@ -11,7 +63,6 @@ const PROJECTS = [
     github: "",
     live: "https://bennyliza20.itch.io/skyhop-adventure",
     image: "",
-    category: "Programming",
     scene: "skyhop",
   },
   {
@@ -21,7 +72,6 @@ const PROJECTS = [
     github: "",
     live: "https://bennyliza20.itch.io/mash-n-dash",
     image: "",
-    category: "Programming",
     scene: "mash",
   },
   {
@@ -31,7 +81,6 @@ const PROJECTS = [
     github: "",
     live: "https://bennyliza20.itch.io/discretedreamsdraft",
     image: "",
-    category: "Programming",
     scene: "dreams",
   },
   {
@@ -41,7 +90,6 @@ const PROJECTS = [
     github: "",
     live: "https://bennyliza20.itch.io/finalsproutescape",
     image: "",
-    category: "Unity",
     scene: "sprout",
   },
   {
@@ -51,7 +99,6 @@ const PROJECTS = [
     github: "",
     live: "https://bennyliza20.itch.io/spacezone",
     image: "",
-    category: "Programming",
     scene: "space",
   },
   {
@@ -61,7 +108,6 @@ const PROJECTS = [
     github: "",
     live: "",
     image: "",
-    category: "Programming",
     scene: "vending",
   },
 ];
@@ -91,32 +137,69 @@ function Scene({ name }) {
   );
 }
 
-function Thumbnail({ name }) {
+const PROJECTS = [...FEATURED, ...MORE];
+
+function Thumbnail({ image, name }) {
   const draw = (canvas) => {
     if (canvas) scenes[name](canvas.getContext("2d"), 2.4);
   };
+  if (image) return <img src={image} alt="" />;
   return <canvas ref={draw} width={WIDTH} height={HEIGHT} aria-hidden="true" />;
+}
+
+// One group of project buttons. "first" is where the group starts in PROJECTS.
+function ProjectList({ label, className, projects, first, selected, onSelect }) {
+  const tabs = useRef([]);
+  const current = selected - first;
+  const hasSelected = current >= 0 && current < projects.length;
+
+  const onKeyDown = (e) => {
+    const count = projects.length;
+    const from = tabs.current.indexOf(e.target);
+    const next = {
+      ArrowDown: (from + 1) % count,
+      ArrowRight: (from + 1) % count,
+      ArrowUp: (from + count - 1) % count,
+      ArrowLeft: (from + count - 1) % count,
+      Home: 0,
+      End: count - 1,
+    }[e.key];
+    if (next === undefined || from < 0) return;
+    e.preventDefault();
+    onSelect(first + next);
+    tabs.current[next].focus();
+  };
+
+  return (
+    <div className={`project-list ${className}`} role="tablist" aria-label={label} onKeyDown={onKeyDown}>
+      {projects.map((p, i) => (
+        <button
+          key={p.title}
+          ref={(el) => { tabs.current[i] = el; }}
+          id={`project-tab-${first + i}`}
+          role="tab"
+          aria-selected={i === current}
+          aria-controls="project-panel"
+          tabIndex={i === (hasSelected ? current : 0) ? 0 : -1}
+          onClick={() => onSelect(first + i)}
+        >
+          <Thumbnail image={p.image} name={p.scene} />
+          <span>{p.title}</span>
+        </button>
+      ))}
+    </div>
+  );
 }
 
 export default function Projects() {
   const [selected, setSelected] = useState(0);
-  const tabs = useRef([]);
+  const stage = useRef(null);
   const project = PROJECTS[selected];
 
-  const onKeyDown = (e) => {
-    const count = PROJECTS.length;
-    const next = {
-      ArrowDown: (selected + 1) % count,
-      ArrowRight: (selected + 1) % count,
-      ArrowUp: (selected + count - 1) % count,
-      ArrowLeft: (selected + count - 1) % count,
-      Home: 0,
-      End: count - 1,
-    }[e.key];
-    if (next === undefined) return;
-    e.preventDefault();
-    setSelected(next);
-    tabs.current[next].focus();
+  // Some buttons sit below the project screen, so bring it back into view.
+  const select = (i) => {
+    setSelected(i);
+    stage.current.scrollIntoView({ block: "nearest" });
   };
 
   return (
@@ -124,10 +207,10 @@ export default function Projects() {
       <div className="container">
         <h2 className="section-title">Projects</h2>
         <div className="projects-layout">
-          <div className="project-stage" role="tabpanel" id="project-panel" aria-labelledby={`project-tab-${selected}`}>
+          <div className="project-stage" ref={stage} role="tabpanel" id="project-panel" aria-labelledby={`project-tab-${selected}`}>
             <div className="project-screen">
               {project.image
-                ? <img src={project.image} alt={`${project.title} screenshot`} />
+                ? <img src={project.image} alt={`${project.title} screenshot`} className={project.showWhole ? "show-whole" : undefined} />
                 : <Scene key={project.scene} name={project.scene} />}
             </div>
             <div className="project-info">
@@ -139,35 +222,19 @@ export default function Projects() {
               {(project.live || project.github) && (
                 <div className="project-links">
                   {project.live && (
-                    <a href={project.live} target="_blank" rel="noreferrer" className="btn btn-primary">
-                      {project.tech.includes("Unity") ? "Play Game" : "View on itch.io"}
-                    </a>
+                    <a href={project.live} target="_blank" rel="noreferrer" className="btn btn-primary">Play Game</a>
                   )}
                   {project.github && (
-                    <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-outline">GitHub</a>
+                    <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-primary">View Code</a>
                   )}
                 </div>
               )}
             </div>
           </div>
-          <div className="project-list" role="tablist" aria-label="Choose a project" onKeyDown={onKeyDown}>
-            {PROJECTS.map((p, i) => (
-              <button
-                key={p.title}
-                ref={(el) => { tabs.current[i] = el; }}
-                id={`project-tab-${i}`}
-                role="tab"
-                aria-selected={i === selected}
-                aria-controls="project-panel"
-                tabIndex={i === selected ? 0 : -1}
-                onClick={() => setSelected(i)}
-              >
-                <Thumbnail name={p.scene} />
-                <span>{p.title}</span>
-              </button>
-            ))}
-          </div>
+          <ProjectList label="Featured projects" className="featured" projects={FEATURED} first={0} selected={selected} onSelect={select} />
         </div>
+        <h3 className="more-title">More games and projects</h3>
+        <ProjectList label="More games and projects" className="more" projects={MORE} first={FEATURED.length} selected={selected} onSelect={select} />
       </div>
     </section>
   );

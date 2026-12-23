@@ -12,7 +12,7 @@ export default function Hero() {
       <div className="hero-content">
         <h1 className="hero-name">Benny Lizardo</h1>
         <p className="hero-title">Game Development Student at Pace University</p>
-        <p className="hero-sub">Game Developer · Web Developer · Problem Solver</p>
+        <p className="hero-sub">I build games, the servers behind them, and AI that plays them.</p>
         <div className="hero-buttons">
           <button onClick={() => scrollTo("projects")} className="btn btn-primary">
             View My Work
