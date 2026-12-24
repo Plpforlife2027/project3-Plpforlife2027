@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import useAnimation from "../useAnimation";
 import { scenes, WIDTH, HEIGHT } from "../scenes";
 import chessImage from "../images/chess.jpg";
+import stepsImage from "../images/daily-steps.jpg";
+import stepsClip from "../images/daily-steps.webp";
 import courtImage from "../images/court.jpg";
 import courtClip from "../images/pump-fake.webp";
 import robotImage from "../images/robot-coder.jpg";
@@ -20,6 +22,18 @@ const FEATURED = [
     live: "",
     image: "",
     scene: "arena",
+  },
+  {
+    title: "Daily Steps",
+    description: "A web app that shows everyday routines one step at a time, with pictures, help when you're stuck, and a voice that reads aloud. Make your own routines, share them in a link, and use them without internet.",
+    tech: ["TypeScript", "React", "Playwright"],
+    github: "https://github.com/Plpforlife2027/daily-steps",
+    live: "https://plpforlife2027.github.io/daily-steps/",
+    liveLabel: "Open App",
+    image: stepsImage,
+    clip: stepsClip,
+    showWhole: true, // the buttons sit at the bottom
+    scene: "",
   },
   {
     title: "Chess Engine",
@@ -52,17 +66,6 @@ const FEATURED = [
     scene: "",
   },
   {
-    title: "Full Court Countdown",
-    description: "VR basketball against a skeleton that jumps at your shots. Throw the ball with your own hand, dunk up close, or pump fake: the skeleton jumps early, and you get an open shot.",
-    tech: ["Unity 6", "C#", "XR Interaction Toolkit"],
-    github: "https://github.com/Plpforlife2027/full-court-countdown",
-    live: "",
-    image: courtImage,
-    clip: courtClip,
-    showWhole: true, // the labels sit in the corner
-    scene: "",
-  },
-  {
     title: "VR Zombie Shooter",
     description: "Grab a rifle, aim with your hands, and stop nine zombies before they reach you. They find their way around obstacles, and code moves their bones to walk, attack, stumble and fall.",
     tech: ["Unity 6", "C#", "XR Interaction Toolkit"],
@@ -74,6 +77,17 @@ const FEATURED = [
 ];
 
 const MORE = [
+  {
+    title: "Full Court Countdown",
+    description: "VR basketball against a skeleton that jumps at your shots. Throw the ball with your own hand, dunk up close, or pump fake: the skeleton jumps early, and you get an open shot.",
+    tech: ["Unity 6", "C#", "XR Interaction Toolkit"],
+    github: "https://github.com/Plpforlife2027/full-court-countdown",
+    live: "",
+    image: courtImage,
+    clip: courtClip,
+    showWhole: true, // the labels sit in the corner
+    scene: "",
+  },
   {
     title: "AR Basketball",
     description: "Shoot hoops through your phone's camera. Time the meter and release in the green, and the ball flies a real ballistic arc to the hoop.",
@@ -240,7 +254,7 @@ export default function Projects() {
                 ? (
                   <picture key={project.title}>
                     {project.clip && <source srcSet={project.clip} media="(prefers-reduced-motion: no-preference)" />}
-                    <img src={project.image} alt={`${project.title} ${project.clip ? "gameplay" : "screenshot"}`} className={project.showWhole ? "show-whole" : undefined} />
+                    <img src={project.image} alt={`${project.title} ${project.clip ? "clip" : "screenshot"}`} className={project.showWhole ? "show-whole" : undefined} />
                   </picture>
                 )
                 : <Scene key={project.scene} name={project.scene} />}
@@ -254,7 +268,7 @@ export default function Projects() {
               {(project.live || project.github) && (
                 <div className="project-links">
                   {project.live && (
-                    <a href={project.live} target="_blank" rel="noreferrer" className="btn btn-primary">Play Game</a>
+                    <a href={project.live} target="_blank" rel="noreferrer" className="btn btn-primary">{project.liveLabel ?? "Play Game"}</a>
                   )}
                   {project.github && (
                     <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-primary">View Code</a>

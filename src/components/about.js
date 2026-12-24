@@ -19,9 +19,10 @@ export default function About() {
           </p>
           <p>
             Lately I've built an online multiplayer game in C#, a chess AI in C++, a
-            model in Python that predicts how busy the subway will be, and a Minecraft mod
-            in Java that teaches kids to code. I test each one, and I write down what I
-            found, including what didn't work.
+            model in Python that predicts how busy the subway will be, a Minecraft mod in
+            Java that teaches kids to code, and a web app in TypeScript that shows everyday
+            routines one step at a time. I test each one, and I write down what I found,
+            including what didn't work.
           </p>
         </div>
         <dl className="about-details">
