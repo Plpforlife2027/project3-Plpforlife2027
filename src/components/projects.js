@@ -4,6 +4,8 @@ import { scenes, WIDTH, HEIGHT } from "../scenes";
 import chessImage from "../images/chess.jpg";
 import courtImage from "../images/court.jpg";
 import courtClip from "../images/pump-fake.webp";
+import robotImage from "../images/robot-coder.jpg";
+import robotClip from "../images/robot-coder.webp";
 import subwayImage from "../images/subway.jpg";
 import zombieImage from "../images/zombies.jpg";
 
@@ -39,6 +41,17 @@ const FEATURED = [
     scene: "",
   },
   {
+    title: "Robot Coder",
+    description: "A Minecraft mod for kids who have never coded. They write a short program in a language made for beginners, and a robot carries it out in the game. Mistakes are explained, and three lessons teach loops and decisions.",
+    tech: ["Java", "Fabric", "Gradle"],
+    github: "https://github.com/Plpforlife2027/robot-coder",
+    live: "",
+    image: robotImage,
+    clip: robotClip,
+    showWhole: true, // the code is on the left edge
+    scene: "",
+  },
+  {
     title: "Full Court Countdown",
     description: "VR basketball against a skeleton that jumps at your shots. Throw the ball with your own hand, dunk up close, or pump fake: the skeleton jumps early, and you get an open shot.",
     tech: ["Unity 6", "C#", "XR Interaction Toolkit"],
@@ -58,6 +71,9 @@ const FEATURED = [
     image: zombieImage,
     scene: "",
   },
+];
+
+const MORE = [
   {
     title: "AR Basketball",
     description: "Shoot hoops through your phone's camera. Time the meter and release in the green, and the ball flies a real ballistic arc to the hoop.",
@@ -67,9 +83,6 @@ const FEATURED = [
     image: "",
     scene: "basketball",
   },
-];
-
-const MORE = [
   {
     title: "SkyHop Adventure",
     description: "A 2D platformer game built in Unity where players hop across platforms in the sky. Features multiple levels and smooth controls.",

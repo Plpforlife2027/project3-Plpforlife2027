@@ -177,7 +177,7 @@ ul { list-style: none; }
 .project-list { display: grid; gap: .5rem; }
 .project-list.featured { align-content: space-between; }
 .project-list.featured button { grid-template-columns: 8.5rem minmax(0, 1fr); }
-.project-list.more { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.project-list.more { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .project-list.more button { grid-template-columns: minmax(0, 1fr); align-content: start; gap: .5rem; }
 .more-title { margin: 2.5rem 0 .75rem; font-size: 1.25rem; font-weight: 600; }
 .project-list button {

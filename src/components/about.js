@@ -18,9 +18,10 @@ export default function About() {
             and the AI that decides the next move.
           </p>
           <p>
-            Lately I've built an online multiplayer game in C#, a chess AI in C++, and a
-            model in Python that predicts how busy the subway will be. I measure how well
-            each one works, and I write down what I found, including what didn't work.
+            Lately I've built an online multiplayer game in C#, a chess AI in C++, a
+            model in Python that predicts how busy the subway will be, and a Minecraft mod
+            in Java that teaches kids to code. I test each one, and I write down what I
+            found, including what didn't work.
           </p>
         </div>
         <dl className="about-details">
