@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/project3-Plpforlife2027/static/css/main.e9124baf.css",
-    "main.js": "/project3-Plpforlife2027/static/js/main.6fff8b4b.js",
+    "main.js": "/project3-Plpforlife2027/static/js/main.c64eca0f.js",
     "static/media/pump-fake.webp": "/project3-Plpforlife2027/static/media/pump-fake.9651d98f11ba8373488e.webp",
     "static/media/robot-coder.webp": "/project3-Plpforlife2027/static/media/robot-coder.9cdb01c39887ecbd0ad2.webp",
     "static/media/daily-steps.webp": "/project3-Plpforlife2027/static/media/daily-steps.98b5d315f0ea07ea3e01.webp",
@@ -13,10 +13,10 @@
     "static/media/zombies.jpg": "/project3-Plpforlife2027/static/media/zombies.0b18ae2c57c999c1ca87.jpg",
     "index.html": "/project3-Plpforlife2027/index.html",
     "main.e9124baf.css.map": "/project3-Plpforlife2027/static/css/main.e9124baf.css.map",
-    "main.6fff8b4b.js.map": "/project3-Plpforlife2027/static/js/main.6fff8b4b.js.map"
+    "main.c64eca0f.js.map": "/project3-Plpforlife2027/static/js/main.c64eca0f.js.map"
   },
   "entrypoints": [
     "static/css/main.e9124baf.css",
-    "static/js/main.6fff8b4b.js"
+    "static/js/main.c64eca0f.js"
   ]
 }
