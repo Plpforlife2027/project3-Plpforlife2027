@@ -50,7 +50,8 @@ const FEATURED = [
     description: "Machine learning that predicts how busy all 424 New York subway stations will be, hour by hour, one week ahead. On holidays it halves the error of the best simple guess.",
     tech: ["Python", "pandas", "scikit-learn"],
     github: "https://github.com/Plpforlife2027/subway-predictor",
-    live: "",
+    live: "https://plpforlife2027.github.io/subway-predictor/",
+    liveLabel: "Open App",
     image: subwayImage,
     showWhole: true, // a chart, so never crop it
     scene: "",
