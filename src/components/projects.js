@@ -81,10 +81,11 @@ const FEATURED = [
 const MORE = [
   {
     title: "Full Court Countdown",
-    description: "VR basketball against a skeleton that jumps at your shots. Throw the ball with your own hand, dunk up close, or pump fake: the skeleton jumps early, and you get an open shot.",
+    description: "VR basketball against a skeleton that jumps at your shots. Throw the ball with your own hand, dunk up close, or pump fake: the skeleton jumps early, and you get an open shot. The Windows version plays with a keyboard and mouse.",
     tech: ["Unity 6", "C#", "XR Interaction Toolkit"],
     github: "https://github.com/Plpforlife2027/full-court-countdown",
-    live: "",
+    live: "https://github.com/Plpforlife2027/full-court-countdown/releases/latest",
+    liveLabel: "Download Game",
     image: courtImage,
     clip: courtClip,
     showWhole: true, // the labels sit in the corner
