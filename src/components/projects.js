@@ -70,10 +70,11 @@ const FEATURED = [
   },
   {
     title: "VR Zombie Shooter",
-    description: "Grab a rifle, aim with your hands, and stop nine zombies before they reach you. They find their way around obstacles, and code moves their bones to walk, attack, stumble and fall.",
+    description: "Grab a rifle, aim with your hands, and stop nine zombies before they reach you. They find their way around obstacles, and code moves their bones to walk, attack, stumble and fall. The Windows version plays with a mouse and keyboard.",
     tech: ["Unity 6", "C#", "XR Interaction Toolkit"],
     github: "https://github.com/Plpforlife2027/CS357-Project2-VR-Zombie-Shooter",
-    live: "",
+    live: "https://github.com/Plpforlife2027/CS357-Project2-VR-Zombie-Shooter/releases/latest",
+    liveLabel: "Download Game",
     image: zombieImage,
     scene: "",
   },
